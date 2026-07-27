@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Opt out of Chrome's "auto dark mode for web contents", which otherwise
+     re-colours inherited text to white and makes headings vanish against the
+     light background. This page is designed light; say so explicitly. */
+  color-scheme: light;
+
+  --paper: #fbfaf7;
+  --panel: #ffffff;
+  --ink: #1a1a1a;
+  --ink-soft: #5b5b5b;
+  --line: #e6e3dc;
+  --accent: #4338ca;
+  --accent-soft: #eef2ff;
+  --code-bg: #1e1e2e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-inksoft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accentsoft: var(--accent-soft);
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* ---------- code block ---------- */
+.code {
+  background: var(--code-bg);
+  color: #cdd6f4;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.75;
+  overflow-x: auto;
+}
+.code .ln {
+  display: inline-block;
+  width: 2.6rem;
+  padding-right: 0.85rem;
+  text-align: right;
+  color: #565f89;
+  user-select: none;
+}
+.code .row {
+  display: block;
+  white-space: pre;
+  padding-right: 1rem;
+}
+.code .row.hl {
+  background: rgba(129, 140, 248, 0.16);
+  box-shadow: inset 3px 0 0 #818cf8;
+}
+.tok-c { color: #7f849c; font-style: italic; }
+.tok-s { color: #a6e3a1; }
+.tok-k { color: #cba6f7; }
+.tok-f { color: #89b4fa; }
+.tok-n { color: #fab387; }
+
+/* ---------- prose ---------- */
+.note p { margin-bottom: 0.7rem; line-height: 1.65; }
+.note ul { margin-bottom: 0.7rem; padding-left: 1.1rem; list-style: disc; }
+.note li { margin-bottom: 0.3rem; line-height: 1.6; }
+.note code {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 0.08rem 0.32rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+.note strong { font-weight: 650; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+  70% { box-shadow: 0 0 0 13px rgba(220, 38, 38, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+}
+.recording { animation: pulse-ring 1.4s infinite; }
+
+@keyframes blinker { 50% { opacity: 0.2; } }
+.blink { animation: blinker 1s steps(2, start) infinite; }
